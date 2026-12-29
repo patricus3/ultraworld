@@ -86,20 +86,20 @@ class item_carier {
 					return;
 				}
 			}
-			spawn_censor_bomb(x, y, z, maps[get_map_index(map.name)], players[get_player_index_from(owner.name)]);
+			spawn_censor_bomb(x, y, z, maps[get_map_index(map.name)], owner);
 		} else if (itemname == "time_bomb")
-			spawn_time_bomb(x, y, z, maps[get_map_index(map.name)], players[get_player_index_from(owner.name)]);
+			spawn_time_bomb(x, y, z, maps[get_map_index(map.name)], owner);
 		else if (itemname == "nuclear_bomb")
-			spawn_nuclear_bomb(x, y, z, maps[get_map_index(map.name)], players[get_player_index_from(owner.name)]);
+			spawn_nuclear_bomb(x, y, z, maps[get_map_index(map.name)], owner);
 		else if (itemname == "mine")
-			spawn_mine(x, y, z, maps[get_map_index(map.name)], players[get_player_index_from(owner.name)]);
+			spawn_mine(x, y, z, maps[get_map_index(map.name)], owner);
 		else if (itemname == "snare")
-			spawn_snare(x, y, z, maps[get_map_index(map.name)], players[get_player_index_from(owner.name)]);
+			spawn_snare(x, y, z, maps[get_map_index(map.name)], owner);
 		else if (string_contains(itemname, "_canister", 1) > -1)
 			spawn_canister(x, y, z, maps[get_map_index(map.name)], itemname);
 		else if (itemname == "espionage_camera") {
 			string newid = randomstring(6);
-			spawn_espionage_camera(x, y, z, maps[get_map_index(map.name)], players[get_player_index_from(owner.name)], 0, newid);
+			spawn_espionage_camera(x, y, z, maps[get_map_index(map.name)], owner, 0, newid);
 		} else
 			act = false;
 	}

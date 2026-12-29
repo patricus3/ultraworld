@@ -28,6 +28,7 @@ class beehive {
 			for (uint i2 = 0; i2 < msounds.length(); i2++) {
 				if (msounds[i2].map == beehivemap) {
 					msounds.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
@@ -35,108 +36,126 @@ class beehive {
 				if (ais[i2].map.name == beehivemap) {
 					if (ais[i2].voice != "" and ais[i2].rapidvoice == true) destroy_moving_sound(ais[i2].voice);
 					ais.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < timeitems.length(); i2++) {
 				if (timeitems[i2].map == beehivemap) {
 					timeitems.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < objs.length(); i2++) {
 				if (objs[i2].map.name == beehivemap) {
 					objs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < silenceobjs.length(); i2++) {
 				if (silenceobjs[i2].map.name == beehivemap) {
 					silenceobjs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < bodyfalls.length(); i2++) {
 				if (bodyfalls[i2].map == beehivemap) {
 					bodyfalls.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < weapons.length(); i2++) {
 				if (weapons[i2].map.name == beehivemap) {
 					weapons.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < censor_bombs.length(); i2++) {
 				if (censor_bombs[i2].map.name == beehivemap) {
 					censor_bombs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < nuclear_bombs.length(); i2++) {
 				if (nuclear_bombs[i2].map.name == beehivemap) {
 					nuclear_bombs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < small_nuclear_bombs.length(); i2++) {
 				if (small_nuclear_bombs[i2].map.name == beehivemap) {
 					small_nuclear_bombs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < large_nuclear_bombs.length(); i2++) {
 				if (large_nuclear_bombs[i2].map.name == beehivemap) {
 					large_nuclear_bombs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < time_bombs.length(); i2++) {
 				if (time_bombs[i2].map.name == beehivemap) {
 					time_bombs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < grenades.length(); i2++) {
 				if (grenades[i2].map.name == beehivemap) {
 					grenades.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < canisters.length(); i2++) {
 				if (canisters[i2].map.name == beehivemap) {
 					canisters.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < snares.length(); i2++) {
 				if (snares[i2].map.name == beehivemap) {
 					snares.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < rockets.length(); i2++) {
 				if (rockets[i2].map.name == beehivemap) {
 					rockets.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < rpgs.length(); i2++) {
 				if (rpgs[i2].map.name == beehivemap) {
 					rpgs.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < turrets.length(); i2++) {
 				if (turrets[i2].map.name == beehivemap) {
 					turrets.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
 			for (uint i2 = 0; i2 < mines.length(); i2++) {
 				if (mines[i2].map.name == beehivemap) {
 					mines.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}
@@ -144,6 +163,7 @@ class beehive {
 				if (robots[i2].map.name == beehivemap) {
 					destroy_moving_sound(robots[i2].mid);
 					robots.remove_at(i2);
+					i2--;
 					continue;
 				}
 			}

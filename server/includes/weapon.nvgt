@@ -1551,9 +1551,10 @@ void weaponloop() {
 						send_reliable(item_cariers[x].owner, "Your item carier was shot and destroyed by " + weapons[i].owner.name + "! ", 2);
 						send_reliable(weapons[i].owner, "You managed to shoot " + item_cariers[x].owner.name + "'s item carier to the ground, and it now lays in pieces at your feet! ", 2);
 						send_packet(6, "play smallprojectilesmash.ogg " + weapons[i].x + " " + weapons[i].y + " " + weapons[i].z, weapons[i].x, weapons[i].y, weapons[i].z, maps[get_map_index(weapons[i].map.name)]);
-						item_cariers.remove_at(x);
 						destroy_moving_sound(item_cariers[x].mid);
+						item_cariers.remove_at(x);
 						weapons[i].rm = true;
+						break;
 					}
 				}
 			}
@@ -1573,12 +1574,15 @@ void weaponloop() {
 						send_packet(6, "play empty-bottlethrow.ogg " + weapons[i].x + " " + weapons[i].y + " " + weapons[i].z, weapons[i].x, weapons[i].y, weapons[i].z, maps[get_map_index(weapons[i].map.name)]);
 						spawn_weapon(weapons[i].x, weapons[i].y, weapons[i].z, weapons[i].owner.facing, weapons[i].owner.ffacing, objs[x].name, players[get_player_index_from(weapons[i].owner.name)], maps[get_map_index(weapons[i].map.name)]);
 						remove_obj(x);
+						weapons[i].rm = true;
+						break;
 					} else if (objs[x].name == "glass" and objs[x].map.name == weapons[i].map.name and get_3d_distance(wx, wy, wz, objs[x].x, objs[x].y, objs[x].z) <= weapons[i].spread) {
 						send_packet(6, "play stonethrow.ogg " + weapons[i].x + " " + weapons[i].y + " " + weapons[i].z, weapons[i].x, weapons[i].y, weapons[i].z, maps[get_map_index(weapons[i].map.name)]);
 						spawn_weapon(weapons[i].x, weapons[i].y, weapons[i].z, weapons[i].owner.facing, weapons[i].owner.ffacing, objs[x].name, players[get_player_index_from(weapons[i].owner.name)], maps[get_map_index(weapons[i].map.name)]);
 						remove_obj(x);
+						weapons[i].rm = true;
+						break;
 					}
-					weapons[i].rm = true;
 				}
 			}
 		} // Speed

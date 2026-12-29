@@ -770,8 +770,8 @@ menu.send(p.peer_id);
 		int t = is_in_team(parsed[1]);
 		if (t > -1) {
 			int p2 = get_player_index_from(parsed[1]);
-			teams[t].leave(players[p2].name);
-			send_reliable(players[p2], "your team has been reset", 2);
+			teams[t].leave(parsed[1]);
+			if (p2 > -1) send_reliable(players[p2], "your team has been reset", 2);
 			send_reliable(p, parsed[1] + "'s team was been reset", 2);
 		} else
 			send_reliable(p, "that player is not in any team", 2);

@@ -229,7 +229,7 @@ class nuclear_bomb {
 				@ais[i2] = null;
 				ais.remove_at(i2);
 				i2--;
-				return;
+				continue;
 			}
 			if (names.length() > 1) {
 				for (uint i = 0; i < names.length(); i++) {
@@ -241,7 +241,7 @@ class nuclear_bomb {
 					s = names[i] + " ";
 			s2 = " " + names.length() + " " + (names.length() > 1 ? "creatures were" : "creature was") + " killed by " + owner.name + "'s nuclear bomb: ";
 			if (names.length() > 1) send_reliable(0, "kills " + s2 + s, 0);
-			if (xp > 0) givexp(players[get_player_index_from(owner.name)], xp);
+			if (xp > 0 and get_player_index_from(owner.name) > -1) givexp(players[get_player_index_from(owner.name)], xp);
 			if (teampoints > 0) {
 				int t = is_in_team(owner.name);
 				if (t > -1) {
@@ -318,7 +318,7 @@ class nuclear_bomb {
 					@turrets[i2] = null;
 					turrets.remove_at(i2);
 					i2--;
-					return;
+					continue;
 				}
 			} if (names.length() > 1) {
 				for (uint i = 0; i < names.length(); i++) {
@@ -330,7 +330,7 @@ class nuclear_bomb {
 					s = names[i] + " ";
 			s2 = " " + names.length() + " " + (names.length() > 1 ? "turrets were" : "turret was") + " destroyed by " + owner.name + "'s nuclear bomb: ";
 			if (names.length() > 1) send_reliable(0, "kills " + s2 + s, 0);
-			if (xp > 0) givexp(players[get_player_index_from(owner.name)], xp);
+			if (xp > 0 and get_player_index_from(owner.name) > -1) givexp(players[get_player_index_from(owner.name)], xp);
 			if (teampoints > 0) {
 				int t = is_in_team(owner.name);
 				if (t > -1) {
@@ -429,7 +429,7 @@ class small_nuclear_bomb {
 					@ais[i2] = null;
 					ais.remove_at(i2);
 					i2--;
-					return;
+					continue;
 				}
 			}
 			if (names.length() > 1) {
@@ -442,7 +442,7 @@ class small_nuclear_bomb {
 					s = names[i] + " ";
 			s2 = " " + names.length() + " " + (names.length() > 1 ? "creatures were" : "creature was") + " killed by " + owner.name + "'s small nuclear bomb: ";
 			if (names.length() > 1) send_reliable(0, "kills " + s2 + s, 0);
-			if (xp > 0) givexp(players[get_player_index_from(owner.name)], xp);
+			if (xp > 0 and get_player_index_from(owner.name) > -1) givexp(players[get_player_index_from(owner.name)], xp);
 			if (teampoints > 0) {
 				int t = is_in_team(owner.name);
 				if (t > -1) {
@@ -519,7 +519,7 @@ class small_nuclear_bomb {
 					@turrets[i2] = null;
 					turrets.remove_at(i2);
 					i2--;
-					return;
+					continue;
 				}
 			} if (names.length() > 1) {
 				for (uint i = 0; i < names.length(); i++) {
@@ -531,7 +531,7 @@ class small_nuclear_bomb {
 					s = names[i] + " ";
 			s2 = " " + names.length() + " " + (names.length() > 1 ? "turrets were" : "turret was") + " destroyed by " + owner.name + "'s small nuclear bomb: ";
 			if (names.length() > 1) send_reliable(0, "kills " + s2 + s, 0);
-			if (xp > 0) givexp(players[get_player_index_from(owner.name)], xp);
+			if (xp > 0 and get_player_index_from(owner.name) > -1) givexp(players[get_player_index_from(owner.name)], xp);
 			if (teampoints > 0) {
 				int t = is_in_team(owner.name);
 				if (t > -1) {
@@ -630,7 +630,7 @@ class large_nuclear_bomb {
 				@ais[i2] = null;
 				ais.remove_at(i2);
 				i2--;
-				return;
+				continue;
 			}
 			if (names.length() > 1) {
 				for (uint i = 0; i < names.length(); i++) {
@@ -642,7 +642,7 @@ class large_nuclear_bomb {
 					s = names[i] + " ";
 			s2 = " " + names.length() + " " + (names.length() > 1 ? "creatures were" : "creature was") + " killed by " + owner.name + "'s large nuclear bomb: ";
 			if (names.length() > 1) send_reliable(0, "kills " + s2 + s, 0);
-			if (xp > 0) givexp(players[get_player_index_from(owner.name)], xp);
+			if (xp > 0 and get_player_index_from(owner.name) > -1) givexp(players[get_player_index_from(owner.name)], xp);
 			if (teampoints > 0) {
 				int t = is_in_team(owner.name);
 				if (t > -1) {
@@ -719,7 +719,7 @@ class large_nuclear_bomb {
 					@turrets[i2] = null;
 					turrets.remove_at(i2);
 					i2--;
-					return;
+					continue;
 				}
 			} if (names.length() > 1) {
 				for (uint i = 0; i < names.length(); i++) {
@@ -731,7 +731,7 @@ class large_nuclear_bomb {
 					s = names[i] + " ";
 			s2 = " " + names.length() + " " + (names.length() > 1 ? "turrets were" : "turret was") + " destroyed by " + owner.name + "'s large nuclear bomb: ";
 			if (names.length() > 1) send_reliable(0, "kills " + s2 + s, 0);
-			if (xp > 0) givexp(players[get_player_index_from(owner.name)], xp);
+			if (xp > 0 and get_player_index_from(owner.name) > -1) givexp(players[get_player_index_from(owner.name)], xp);
 			if (teampoints > 0) {
 				int t = is_in_team(owner.name);
 				if (t > -1) {

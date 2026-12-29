@@ -64,14 +64,13 @@ class event {
 	}
 	void give_inv(string inv) {
 		string[] inventory = string_split(inv, " ", false);
-		for (int i = 0; i < inventory.length(); i++) {
-			for (int i = 0; i < members.length(); i++) {
-				string[] parsed = string_split(inventory[i], ":", false);
-				int p = get_player_index_from(members[i]);
-				if (!players[p].inv.exists(parsed[1]))
+		for (uint i = 0; i < inventory.length(); i++) {
+			string[] parsed = string_split(inventory[i], ":", false);
+			if (parsed.length() < 2) continue;
+			for (uint i2 = 0; i2 < members.length(); i2++) {
+				int p = get_player_index_from(members[i2]);
+				if (p > -1 and !players[p].inv.exists(parsed[0]))
 					players[p].inv_add_item(parsed[0], string_to_number(parsed[1]));
-				else
-					continue;
 			}
 		}
 	}
@@ -97,7 +96,10 @@ class event {
 		started = false;
 		while (members.length() > 0) {
 			int px = get_player_index_from(members[0]);
-			leave(players[px], true, true);
+			if (px > -1)
+				leave(players[px], true, true);
+			else
+				members.remove_at(0);
 		}
 		if (members.length() == 0) ended = true;
 	}
@@ -154,7 +156,7 @@ class event {
 				send_reliable(0, "play_s leaveevent.ogg", 6);
 				send_reliable(0, pl.name + " just left the " + eventname + " event", 2);
 			}
-			move_player(pl, newmap, newx, newx, newz);
+			move_player(pl, newmap, newx, newy, newz);
 		}
 	}
 	void event_save() {

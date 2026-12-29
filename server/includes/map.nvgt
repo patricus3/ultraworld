@@ -838,6 +838,7 @@ void map_destroy(string mapname) {
 	for (uint i2 = 0; i2 < msounds.length(); i2++) {
 		if (msounds[i2].map == mapname) {
 			msounds.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -845,6 +846,7 @@ void map_destroy(string mapname) {
 		if (ais[i2].map.name == mapname) {
 			if (ais[i2].voice != "" and ais[i2].rapidvoice == true) destroy_moving_sound(ais[i2].voice);
 			ais.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -853,6 +855,7 @@ void map_destroy(string mapname) {
 			file_delete("houses/" + houses[i2].housemap + ".house");
 			remove_map(houses[i2].housemap);
 			houses.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -861,6 +864,7 @@ void map_destroy(string mapname) {
 			file_delete("villas/" + villas[i2].villamap + ".villa");
 			remove_map(villas[i2].villamap);
 			villas.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -869,6 +873,7 @@ void map_destroy(string mapname) {
 			file_delete("beehives/" + beehives[i2].beehivemap + ".beehive");
 			remove_map(beehives[i2].beehivemap);
 			beehives.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -877,6 +882,7 @@ void map_destroy(string mapname) {
 			file_delete("playerstores/" + playerstores[i2].playerstoremap + ".playerstore");
 			remove_map(playerstores[i2].playerstoremap);
 			playerstores.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -884,6 +890,7 @@ void map_destroy(string mapname) {
 		if (lockers[i2].map == mapname) {
 			file_delete("lockers/" + lockers[i2].id + ".locker");
 			lockers.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -892,6 +899,7 @@ void map_destroy(string mapname) {
 			destroy_moving_sound(fridges[i2].mid);
 			file_delete("fridges/" + fridges[i2].id + ".fridge");
 			fridges.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -900,6 +908,7 @@ void map_destroy(string mapname) {
 			destroy_moving_sound(microwaves[i2].midsound);
 			file_delete("microwaves/" + microwaves[i2].id + ".microwave");
 			microwaves.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -908,6 +917,7 @@ void map_destroy(string mapname) {
 			destroy_moving_sound(air_conditioners[i2].mid);
 			file_delete("air_conditioners/" + air_conditioners[i2].id + ".air_conditioner");
 			air_conditioners.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -916,6 +926,7 @@ void map_destroy(string mapname) {
 			destroy_moving_sound(steams[i2].mid);
 			file_delete("steams/" + steams[i2].id + ".steam");
 			steams.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -924,108 +935,126 @@ void map_destroy(string mapname) {
 			destroy_moving_sound(fans[i2].mid);
 			file_delete("fans/" + fans[i2].id + ".fan");
 			fans.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < timeitems.length(); i2++) {
 		if (timeitems[i2].map == mapname) {
 			timeitems.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < objs.length(); i2++) {
 		if (objs[i2].map.name == mapname) {
 			objs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < silenceobjs.length(); i2++) {
 		if (silenceobjs[i2].map.name == mapname) {
 			silenceobjs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < bodyfalls.length(); i2++) {
 		if (bodyfalls[i2].map == mapname) {
 			bodyfalls.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < weapons.length(); i2++) {
 		if (weapons[i2].map.name == mapname) {
 			weapons.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < censor_bombs.length(); i2++) {
 		if (censor_bombs[i2].map.name == mapname) {
 			censor_bombs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < nuclear_bombs.length(); i2++) {
 		if (nuclear_bombs[i2].map.name == mapname) {
 			nuclear_bombs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < small_nuclear_bombs.length(); i2++) {
 		if (small_nuclear_bombs[i2].map.name == mapname) {
 			small_nuclear_bombs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < large_nuclear_bombs.length(); i2++) {
 		if (large_nuclear_bombs[i2].map.name == mapname) {
 			large_nuclear_bombs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < time_bombs.length(); i2++) {
 		if (time_bombs[i2].map.name == mapname) {
 			time_bombs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < grenades.length(); i2++) {
 		if (grenades[i2].map.name == mapname) {
 			grenades.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < canisters.length(); i2++) {
 		if (canisters[i2].map.name == mapname) {
 			canisters.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < snares.length(); i2++) {
 		if (snares[i2].map.name == mapname) {
 			snares.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < rockets.length(); i2++) {
 		if (rockets[i2].map.name == mapname) {
 			rockets.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < rpgs.length(); i2++) {
 		if (rpgs[i2].map.name == mapname) {
 			rpgs.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < turrets.length(); i2++) {
 		if (turrets[i2].map.name == mapname) {
 			turrets.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
 	for (uint i2 = 0; i2 < mines.length(); i2++) {
 		if (mines[i2].map.name == mapname) {
 			mines.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
@@ -1033,6 +1062,7 @@ void map_destroy(string mapname) {
 		if (robots[i2].map.name == mapname) {
 			destroy_moving_sound(robots[i2].mid);
 			robots.remove_at(i2);
+			i2--;
 			continue;
 		}
 	}
